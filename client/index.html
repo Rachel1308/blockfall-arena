@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0e1a" />
+    <meta name="description" content="Blockfall Arena - an online falling-block battle game with live 1v1 matches and global leaderboards." />
+    <title>Blockfall Arena</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand"><span class="logo" aria-hidden="true"></span>Blockfall <b>Arena</b></div>
+      <div class="status">
+        <span id="server-dot" class="dot"></span><span id="server-status">Connecting…</span>
+        <span class="sep">·</span><span id="online-count">0</span>&nbsp;online
+      </div>
+    </header>
+
+    <main>
+      <!-- MENU -->
+      <section id="screen-menu" class="screen active">
+        <div class="card menu-card">
+          <h1>Stack. Clear.<br /><span>Bury your rival.</span></h1>
+          <label class="field">
+            <span>Player name</span>
+            <input id="name" maxlength="16" placeholder="Your name" autocomplete="off" spellcheck="false" />
+          </label>
+          <div class="menu-buttons">
+            <button id="btn-solo" class="btn primary">Solo Marathon</button>
+            <button id="btn-quick" class="btn accent">Quick Match <small>1v1 online</small></button>
+            <button id="btn-create" class="btn">Create Private Room</button>
+            <div class="join-row">
+              <input id="join-code" maxlength="5" placeholder="ROOM CODE" autocomplete="off" spellcheck="false" />
+              <button id="btn-join" class="btn">Join</button>
+            </div>
+          </div>
+          <p id="menu-msg" class="msg" role="status"></p>
+          <details class="help">
+            <summary>Controls &amp; rules</summary>
+            <ul>
+              <li><kbd>←</kbd><kbd>→</kbd> move · <kbd>↓</kbd> soft drop · <kbd>Space</kbd> hard drop</li>
+              <li><kbd>↑</kbd>/<kbd>X</kbd> rotate right · <kbd>Z</kbd> rotate left · <kbd>C</kbd>/<kbd>Shift</kbd> hold</li>
+              <li><kbd>P</kbd>/<kbd>Esc</kbd> pause (solo only)</li>
+              <li>In battles, clearing 2 / 3 / 4 lines sends 1 / 2 / 4 garbage rows to your rival. Clears cancel incoming garbage first.</li>
+            </ul>
+          </details>
+        </div>
+
+        <div class="card lb-card">
+          <div class="lb-head">
+            <h2>Leaderboard</h2>
+            <button id="lb-refresh" class="icon-btn" title="Refresh" aria-label="Refresh leaderboard">↻</button>
+          </div>
+          <div class="tabs" id="lb-tabs" role="tablist">
+            <button data-tab="all" class="active" role="tab">All-time</button>
+            <button data-tab="week" role="tab">This week</button>
+            <button data-tab="battle" role="tab">Battle rating</button>
+          </div>
+          <div id="lb-body" class="lb-body"></div>
+        </div>
+      </section>
+
+      <!-- GAME -->
+      <section id="screen-game" class="screen">
+        <div class="game-head">
+          <button id="btn-quit" class="btn small">← Menu</button>
+          <span id="mode-label" class="mode-label"></span>
+        </div>
+        <div class="game-layout">
+          <aside class="side">
+            <div class="panel">
+              <h3>Hold</h3>
+              <canvas id="hold" class="preview"></canvas>
+            </div>
+            <div class="panel stats">
+              <div><span>Score</span><b id="stat-score">0</b></div>
+              <div><span>Lines</span><b id="stat-lines">0</b></div>
+              <div><span>Level</span><b id="stat-level">1</b></div>
+            </div>
+          </aside>
+
+          <div class="board-wrap">
+            <div class="garbage-meter" title="Incoming garbage"><div id="garbage-fill"></div></div>
+            <div class="board-frame">
+              <canvas id="board"></canvas>
+              <div id="overlay" class="overlay hidden"></div>
+            </div>
+          </div>
+
+          <aside class="side">
+            <div class="panel">
+              <h3>Next</h3>
+              <canvas id="next" class="queue"></canvas>
+            </div>
+            <div id="opponent" class="panel opponent hidden">
+              <h3 id="opp-name">Opponent</h3>
+              <canvas id="opp-board"></canvas>
+              <div class="opp-stats"><b id="opp-score">0</b> pts · <b id="opp-lines">0</b> lines</div>
+            </div>
+          </aside>
+        </div>
+
+        <div id="touch" class="touch" aria-label="Touch controls">
+          <button data-action="hold">Hold</button>
+          <button data-action="ccw">⟲</button>
+          <button data-action="cw">⟳</button>
+          <button data-action="hard">⤓</button>
+          <button data-action="left">◀</button>
+          <button data-action="soft">▼</button>
+          <button data-action="right">▶</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="card modal-card">
+        <div id="modal-body"></div>
+        <button id="modal-cancel" class="btn">Cancel</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
